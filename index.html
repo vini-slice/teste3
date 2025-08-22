@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Cabeçalho comum -->
+        <header class="header">
+            <button class="back-btn" onclick="goBack()">&lt;</button>
+            <h1>Cadastro V0.0</h1>
+        </header>
+
+        <!-- Tela 1: CPF -->
+        <section id="step1" class="step active">
+            <h2>CPF</h2>
+            <p>Informe seu CPF para começar com uma proposta personalizada pra você.</p>
+            <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)">
+            <p class="validation">MVP - VAL...</p> <!-- Placeholder para erro -->
+            <button class="continue-btn" onclick="nextStep(1)">Continuar</button>
+        </section>
+
+        <!-- Tela 2: Celular -->
+        <section id="step2" class="step">
+            <h2>Celular</h2>
+            <p>Seu celular. Seu único. Sem spam, sem irritação - prometido.</p>
+            <input type="text" id="celular" placeholder="+55 (00) 00000-0000" maxlength="19" oninput="maskPhone(this)">
+            <p class="validation">MVP - VAL...</p>
+            <button class="continue-btn" onclick="nextStep(2)">Continuar</button>
+        </section>
+
+        <!-- Tela 3: Código de Confirmação -->
+        <section id="step3" class="step">
+            <h2>Código de Confirmação</h2>
+            <p>Um código foi enviado pra você no WhatsApp. Confirme para prosseguir.</p>
+            <div class="code-inputs">
+                <input type="text" maxlength="1" oninput="maskCode(this, 0)">
+                <input type="text" maxlength="1" oninput="maskCode(this, 1)">
+                <input type="text" maxlength="1" oninput="maskCode(this, 2)">
+                <input type="text" maxlength="1" oninput="maskCode(this, 3)">
+                <input type="text" maxlength="1" oninput="maskCode(this, 4)">
+                <input type="text" maxlength="1" oninput="maskCode(this, 5)">
+            </div>
+            <p>Reenviar código em 00:20</p>
+            <button class="continue-btn" onclick="nextStep(3)">Continuar</button>
+        </section>
+
+        <!-- Tela 4: Senha -->
+        <section id="step4" class="step">
+            <h2>Senha</h2>
+            <p>Crie uma senha para acessar o Slice com segurança.</p>
+            <input type="password" id="senha" placeholder="********">
+            <p>Confirme senha</p>
+            <input type="password" id="confirma-senha" placeholder="********">
+            <p class="rules">Utilize no mínimo 8 dígitos. Escolha nome e letra maiúscula e minúscula.</p>
+            <p class="validation">MVP - VAL...</p>
+            <button class="continue-btn" onclick="nextStep(4)">Continuar</button>
+        </section>
+
+        <!-- Tela 5: Quase Lá -->
+        <section id="step5" class="step">
+            <h2>Quase lá</h2>
+            <p>Ao que você concorda com os Termos de uso.</p>
+            <label>
+                <input type="checkbox" id="terms">
+                Termos e condições de uso
+            </label>
+            <label>
+                <input type="checkbox" id="whatsapp">
+                Receber novidades no Slice por WhatsApp, spam? Sem. Conteúdo total.
+            </label>
+            <div class="faceid">
+                <span>🔒</span>
+                <p>Habilitar o FaceID</p>
+            </div>
+            <button class="finalize-btn" onclick="finish()">Finalizar</button>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
